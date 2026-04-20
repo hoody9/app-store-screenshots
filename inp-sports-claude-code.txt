@@ -1,0 +1,153 @@
+============================================================
+ INP SPORTS — GÉNÉRATION SCREENSHOTS APP STORE VIA CLAUDE CODE
+============================================================
+
+OBJECTIF
+--------
+Utiliser le skill "app-store-screenshots" pour générer des
+screenshots App Store prêts à publier pour l'app INP Sports.
+
+
+ÉTAPE 0 — PRÉREQUIS (à faire UNE fois sur ton Mac)
+--------------------------------------------------
+- Node.js 18+ installé
+- Claude Code desktop installé
+- Xcode + un simulateur iPhone 6.1" (IMPORTANT : 6.1" exactement,
+  sinon il faudra réajuster les images à la main)
+
+
+ÉTAPE 1 — CAPTURER LES SCREENSHOTS SOURCE
+-----------------------------------------
+Dans Xcode :
+1. Ouvrir INP Sports
+2. Choisir un simulateur iPhone 6.1" (ex. iPhone 15, 15 Pro, 16)
+3. Lancer l'app (Cmd+R)
+4. Sur chaque écran important (Cmd+S pour capturer)
+5. Récupérer les PNG depuis ~/Desktop (ou Files > Save As)
+
+Prévois aussi :
+- app-icon.png (1024x1024 idéalement)
+
+
+ÉTAPE 2 — INSTALLER LE SKILL
+----------------------------
+Ouvre Terminal et colle :
+
+    npx skills add ParthJadhav/app-store-screenshots -g -a claude-code
+
+
+ÉTAPE 3 — ALLER DANS LE PROJET ET LANCER CLAUDE CODE
+-----------------------------------------------------
+Dans Terminal :
+
+    cd "/Users/moldovan/Documents/CODES/XCODE/FPBH/INP Sports"
+    claude
+
+
+ÉTAPE 4 — PROMPT À COLLER DANS CLAUDE CODE
+-------------------------------------------
+Copie-colle EXACTEMENT le bloc ci-dessous dans la session Claude Code.
+Adapte ENTRE CROCHETS les parties marquées [À REMPLIR].
+
+---- DÉBUT DU PROMPT ----
+
+Build App Store screenshots for my iOS app "INP Sports".
+
+Context about the app:
+- What it does (1 sentence): [À REMPLIR — ex: "INP Sports helps
+  athletes track training sessions and performance over time."]
+- Top features in priority order:
+  1. [À REMPLIR — feature la plus vendeuse]
+  2. [À REMPLIR]
+  3. [À REMPLIR]
+  4. [À REMPLIR — optionnel]
+  5. [À REMPLIR — optionnel]
+- Target audience: [À REMPLIR — ex: "athletes and coaches"]
+
+Design direction:
+- Style: [À REMPLIR — ex: "bold, energetic, sporty, high contrast"]
+- Mood: [À REMPLIR — ex: "premium, motivating, clean"]
+- Colors: [À REMPLIR — ex: "deep blue + lime accent" OR "let you pick"]
+- Font preference: [À REMPLIR — ex: "modern sans-serif" OR "surprise me"]
+
+Output requirements:
+- Number of slides: [À REMPLIR — ex: 6]
+- Languages / locales: [À REMPLIR — ex: "FR and EN"]
+- Device: iPhone (6.1" screenshots captured, export all 4 Apple sizes)
+- RTL needed? [oui/non — non si uniquement FR/EN]
+
+Assets available in this project folder:
+- App icon: [chemin OU "je vais le fournir"]
+- Source screenshots (6.1"): [chemin OU "je vais les déposer dans
+  public/screenshots/ une fois le projet scaffoldé"]
+
+Workflow expected:
+1. Ask me any remaining question you need before building
+2. Scaffold the Next.js project in this folder
+3. Set up locale folders and theme tokens
+4. Design each slide as an AD (not a UI showcase) —
+   one idea per slide, no two adjacent slides with the
+   same phone placement
+5. Write compelling App Store copy (headline + subhead) per slide,
+   in each requested locale
+6. Launch the dev server so I can preview
+7. Once approved, bulk-export all slides at all 4 Apple resolutions
+   (6.9", 6.5", 6.3", 6.1") for every locale
+
+Go ahead and start by asking me whatever is missing.
+
+---- FIN DU PROMPT ----
+
+
+ÉTAPE 5 — APRÈS LE SCAFFOLD
+---------------------------
+Claude Code va créer un projet Next.js avec la structure :
+
+    project/
+    ├── public/
+    │   ├── mockup.png
+    │   ├── app-icon.png          <-- dépose ton icône ici
+    │   └── screenshots/
+    │       ├── fr/
+    │       │   ├── home.png       <-- tes captures 6.1" ici
+    │       │   ├── stats.png
+    │       │   └── ...
+    │       └── en/
+    │           └── ...
+    └── src/app/page.tsx
+
+Dépose tes captures et ton icône aux bons endroits, puis dis à
+Claude Code : "Les assets sont en place, continue."
+
+
+ÉTAPE 6 — PRÉVISUALISATION & EXPORT
+------------------------------------
+- Le dev server tourne (généralement http://localhost:3000)
+- Clique sur une slide pour l'exporter en PNG
+- Pour un export en masse : demande à Claude Code
+  "Export all slides for all locales at all 4 Apple sizes"
+
+Les PNG exportés seront dans ~/Downloads ou dans un dossier
+export/ selon la config choisie.
+
+
+ÉTAPE 7 — UPLOAD SUR APP STORE CONNECT
+---------------------------------------
+- 6.9" et 6.5" sont obligatoires
+- 6.3" et 6.1" sont recommandés
+- Upload dans App Store Connect > Ton app > iOS App > Screenshots
+
+
+CONSEILS
+--------
+- Lis le README du skill si tu veux comprendre les principes :
+  https://github.com/ParthJadhav/app-store-screenshots
+- Si tu veux tester plusieurs directions visuelles, demande :
+  "Génère 2 thèmes : clean-light et dark-bold, je choisirai après"
+- Si Claude Code propose une copy qui ne te convient pas,
+  dis-lui exactement ce qui cloche (trop technique, trop long,
+  pas assez vendeur…) — il itère rapidement
+- La règle d'or : chaque slide = 1 idée lisible en 1 seconde
+
+
+FIN
